@@ -1,0 +1,153 @@
+/* Estilos globais para centralizar tudo */
+body {
+    display: flex;
+    flex-direction: column; /* Alinha os itens verticalmente */
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #000000;
+    background-repeat: repeat;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* Estilos da Moeda */
+#moeda {
+    /* Dimensões do quadrado base */
+    width: 100px; 
+    height: 100px;
+    /* Rotação para formar a ponta inferior */
+    transform: rotate(-45deg); 
+    /* Centraliza e prepara para os pseudo-elementos */
+    position: relative;
+    
+    /* Configurações visuais (mantidas ou adaptadas) */
+   background-color: #ff0000;
+    
+    
+    /* Remove as propriedades de círculo, pois não são necessárias para o coração */
+    /* border-radius: 50%; */ 
+    
+    /* Outras propriedades */
+    margin-bottom: 40px; 
+    margin-top: 50px; /* Ajuste a margem superior para compensar o tamanho */
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+
+    /* Configurações para o conteúdo (texto) - é melhor mover o conteúdo para dentro do elemento */
+    /* Para exibir o texto na orientação correta, você precisa de um elemento filho */
+    /* ou usar o transform: rotate(45deg); no próprio conteúdo. */
+}
+
+/* Pseudo-elementos para as bordas arredondadas (o topo do coração) */
+#moeda::before,
+#moeda::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    
+    /* Usando a imagem e fundo originais */
+   background-color: #ff0000;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+    /* Aplica a mesma sombra na parte superior */
+   
+    /* Garante que o fundo esteja visível */
+    z-index: -1; 
+}
+#moeda span {
+    transform: rotate(45deg); /* Desfaz a rotação de -45deg do pai */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    font-size: 12px;
+    font-weight: bold;
+    color: #ff0000;
+    background-color: #ff0000;
+}
+/* Posiciona o círculo da esquerda */
+#moeda::before {
+    top: -50px;
+    left: 0;
+}
+
+/* Posiciona o círculo da direita */
+#moeda::after {
+    top: 0;
+    left: 50px;
+}
+/* Efeitos visuais ao passar o mouse */
+#moeda:hover {
+    transform: scale(1.1);
+    
+}
+
+/* Efeito visual ao clicar (pressionar) */
+#moeda:active {
+    transform: scale(0.9);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para o Texto Revelado */
+
+#texto-revelado {
+   
+ background-color: #ff000085;
+    
+    /* MODIFICAÇÕES CRUCIAIS PARA A ROLAGEM */
+    
+    /* 1. Defina uma altura máxima para o contêiner do texto. 
+       A rolagem só aparecerá se o conteúdo ultrapassar esta altura. */
+    max-height: 500px; /* Ajuste esta altura conforme o necessário (ex: 400px) */
+    
+    /* 2. Aplica a rolagem vertical (aparece apenas quando o conteúdo é maior) */
+    overflow-y: auto; 
+    
+    font-size: 14px;
+    color: #ffffff; /* Cor de destaque */
+    padding: 10px 20px;
+    border: 2px dashed #fdfdfd;
+    /* Começa invisível e com opacidade zero */
+    opacity: 0;
+    line-height: 1.3;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease; /* Transição suave */
+}
+
+/* Classe CSS que será adicionada pelo JavaScript para mostrar o texto */
+.revelado {
+    opacity: 1 !important; /* Força a opacidade máxima */
+    transform: translateY(0) !important; /* Volta para a posição original */
+}
+#video-background {
+    position: fixed; /* Fixa na tela, independente da rolagem */
+    top: 0;
+    left: 0;
+    width: 100vw; /* 100% da largura da tela */
+    height: 100vh; /* 100% da altura da tela */
+    overflow: hidden;
+    z-index: -1; /* Coloca o vídeo BEM no fundo, atrás de todo o conteúdo */
+}
+
+#video-background video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Truque CSS para centralizar e garantir que o vídeo cubra tudo */
+    transform: translate(-50%, -50%); 
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    
+    /* Faz o vídeo preencher o contêiner, cortando as bordas (como 'cover' para imagens) */
+    object-fit: cover; 
+}
