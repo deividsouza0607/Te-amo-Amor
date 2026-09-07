@@ -16,14 +16,13 @@ document.addEventListener('DOMContentLoaded', () => {
             textoRevelado.innerHTML = `
                 <h3></h3>
                 <p>
-Amor!<br><br> 
-Parabéns por mais 1 mês juntos!<br>
-Nunca esqueça que te amo infinitamente, <br>
- e que sempre estou pensando <br> em você... por isso....<br><br>
-              ....Pense em mim, que eu tô<br>pensando em você<br>
-E me diz o que eu quero te dizer<br>
-Vem pra cá, pra ver que juntos estamos<br>
-E te falar mais uma vez que te amo
+Amor! ❤️
+
+Hoje celebramos mais um mês juntos, mais um capítulo da nossa história e mais um motivo para agradecer por ter você em minha vida.
+
+Quero que você nunca se esqueça do quanto eu te amo. Meu amor por você é infinito, verdadeiro e cresce a cada dia. Mesmo quando estamos longe, você está sempre presente nos meus pensamentos, no meu coração e em cada pequeno momento da minha vida.
+
+Você é aquela pessoa que, sem perceber, consegue transformar um simples pensamento em um sorriso. ❤️
 
 
                 </p>
